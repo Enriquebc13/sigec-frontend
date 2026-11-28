@@ -1,12 +1,18 @@
 import { AppDrawerContent } from "@/components/navigation/AppDrawerContent";
+import { useAdminDrawerCounts } from "@/components/navigation/drawer-counts";
 import { drawerScreenOptions } from "@/components/navigation/drawerScreenOptions";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { Drawer } from "expo-router/drawer";
 
 export default function AdminLayout() {
+  // Usuarios, propiedades y solicitudes registrados + personas en lista de espera
+  const { counts, refresh } = useAdminDrawerCounts();
+
   return (
     <Drawer
-      drawerContent={(props) => <AppDrawerContent {...props} />}
+      drawerContent={(props) => (
+        <AppDrawerContent {...props} counts={counts} onOpen={() => refresh()} />
+      )}
       screenOptions={drawerScreenOptions()}
     >
       <Drawer.Screen
@@ -62,6 +68,14 @@ export default function AdminLayout() {
       />
 
       <Drawer.Screen
+        name="propertyRequests"
+        options={{
+          title: "Solicitudes recibidas",
+          drawerItemStyle: { display: "none" },
+        }}
+      />
+
+      <Drawer.Screen
         name="requests"
         options={{
           title: "Solicitudes",
@@ -70,6 +84,38 @@ export default function AdminLayout() {
             <AntDesign name="file-text" size={size} color={typeof color === "string" ? color : "#A99CBD"} />
           ),
         }}
+      />
+
+<Drawer.Screen
+        name="waitlist"
+        options={{
+          title: "Listas de espera",
+          drawerLabel: "Listas de espera",
+          drawerIcon: ({ color, size }) => (
+            <AntDesign name="clock-circle" size={size} color={typeof color === "string" ? color : "#A99CBD"} />
+          ),
+        }}
+      />
+
+      <Drawer.Screen
+        name="reports-users"
+        options={{
+          title: "Administración - Reportes",
+          drawerLabel: "Reportes",
+          drawerIcon: ({ color, size }) => (
+            <AntDesign name="bar-chart" size={size} color={typeof color === "string" ? color : "#A99CBD"} />
+          ),
+        }}
+      />
+
+      <Drawer.Screen
+        name="reports-properties"
+        options={{ drawerItemStyle: { display: "none" } }}
+      />
+
+      <Drawer.Screen
+        name="reports-requests"
+        options={{ drawerItemStyle: { display: "none" } }}
       />
 
       <Drawer.Screen
