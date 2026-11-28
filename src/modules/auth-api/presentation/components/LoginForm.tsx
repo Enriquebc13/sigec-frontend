@@ -82,6 +82,13 @@ export function LoginForm() {
             </View>
 
             <TouchableOpacity
+                onPress={() => router.push("/forgot-password" as Href)}
+                disabled={submitting}
+            >
+                <Text style={styles.forgotText}>¿Olvidaste tu contraseña?</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
                 style={[styles.button, submitting && { opacity: 0.6 }]}
                 onPress={handleLogin}
                 disabled={submitting}
@@ -132,6 +139,12 @@ const styles = StyleSheet.create({
         color: "#ffff",
         fontSize: 17,
         fontWeight: "bold"
+    },
+    forgotText: {
+        fontSize: 14,
+        textAlign: "right",
+        color: "#C4B5FD",
+        marginTop: -8,
     },
     registerText: {
         fontSize: 15,

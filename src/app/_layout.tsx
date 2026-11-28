@@ -48,6 +48,13 @@ export default function Layout() {
                         title: "Crear cuenta",
                     }}
                 />
+                <Stack.Screen
+                    name="forgot-password"
+                    options={{
+                        headerShown: true,
+                        title: "Recuperar contraseña",
+                    }}
+                />
 
             </Stack>
         </ApiAuthProvider>

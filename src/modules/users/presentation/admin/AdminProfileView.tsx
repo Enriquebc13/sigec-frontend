@@ -1,6 +1,7 @@
 import { GradientScreen } from "@/components/ui/GradientScreen";
 import { InfoRow } from "@/components/ui/InfoRow";
 import { Avatar } from "@/components/ui/avatar";
+import { ChangePasswordRow } from "@/modules/auth-api/presentation/components/ChangePasswordRow";
 import { useApiAuth } from "@/modules/auth-api/presentation/context/ApiAuthProvider";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { router } from "expo-router";
@@ -82,6 +83,8 @@ export default function AdminProfileView() {
               : "-"
           }
         />
+
+        <ChangePasswordRow />
       </View>
 
       <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
