@@ -18,6 +18,8 @@ export function GradientScreen({ children, refreshControl }: Props) {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
         refreshControl={refreshControl}
       >
         {children}
